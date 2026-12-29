@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>冰壶对决</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin:0; padding:0; height:100%; overflow:hidden; }
+  body { background:#0b1e33; color:#eaf4ff;
+         font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+         display:flex; flex-direction:column; align-items:center;
+         user-select:none; -webkit-user-select:none; }
+  h1 { margin:8px 0 0; font-size:24px; letter-spacing:6px; }
+  #hud { font-size:15px; margin:4px 0 0; text-align:center; padding:0 8px; }
+  #msg { min-height:22px; font-size:15px; color:#ffd98a; text-align:center; padding:0 8px; }
+  #wrap { flex:1; width:100%; display:flex; align-items:center; justify-content:center; min-height:0; }
+  canvas { background:#dceefb; border:5px solid #7a4a21; border-radius:10px;
+           box-shadow:0 10px 40px rgba(0,0,0,.5); touch-action:none;
+           width:min(100vw, calc((100dvh - 210px) * 9 / 16));
+           aspect-ratio:9/16; max-height:100%; }
+  #controls { display:flex; gap:10px; align-items:center; padding:8px 10px 4px; width:100%;
+              max-width:520px; justify-content:center; }
+  button { font-family:inherit; font-size:16px; padding:12px 16px; border:none;
+           border-radius:10px; cursor:pointer; background:#1d3a5c; color:#eaf4ff;
+           touch-action:none; }
+  button.on { background:#e9b949; color:#222; font-weight:bold; }
+  #action { flex:1; font-size:19px; font-weight:bold; padding:14px 10px;
+            background:#c53030; color:#fff; }
+  #action.sweep { background:#2b6cb0; }
+  #action:disabled { background:#3a4a5c; color:#9db4c8; }
+  #help { font-size:13px; opacity:.85; margin:2px 0 10px; text-align:center; padding:0 10px; }
+  #restart { font-size:13px; padding:6px 12px; }
+</style>
+</head>
+<body>
+<h1>冰壶对决</h1>
+<div id="hud"></div>
+<div id="msg"></div>
+<div id="wrap"><canvas id="sheet" width="540" height="960"></canvas></div>
+<div id="controls">
+  <button id="curlL">◀ 左旋</button>
+  <button id="action">按住蓄力</button>
+  <button id="curlR" class="on">右旋 ▶</button>
+</div>
+<div id="help">拖动冰面瞄准 · 按住红按钮蓄力、松手投掷 · 冰壶滑行时按住按钮擦冰（滑得更远更直）<br>
+每局双方各投 4 壶，共 3 局，离圆心最近的一方得分 <button id="restart">重新开始</button></div>
+<script src="main.js"></script>
+</body>
+</html>
